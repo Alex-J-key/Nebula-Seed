@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         systemSeed = Random.Range(1111, 9999);
-        system = = new StarSystem(systemSeed, 0);
+        system = new StarSystem(systemSeed, 0);
 
         // Star at the origin
         GameObject star = GameObject.CreatePrimitive(PrimitiveType.Sphere);
