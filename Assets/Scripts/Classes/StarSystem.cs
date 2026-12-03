@@ -5,6 +5,7 @@ using System.Numerics;
 /// <summary>
 /// Represents a star with a collection of planets orbiting the star
 /// </summary>
+[Serializable()]
 public class StarSystem
 {
     public string StarName { get; private set; }

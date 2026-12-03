@@ -5,13 +5,13 @@ public class PlayerCamera : MonoBehaviour
     public float moveSpeed = 20f;
     public float boostMultiplier = 4f;
     public float lookSensitivity = 2f;
-    public KeyCode releaseOrbitKey = KeyCode.X;
-    public float minOrbitDistance = 60f;
-    public float maxOrbitDistance = 700f;
+    public bool followSpin = true;
+    public KeyCode toggleFollowKey = KeyCode.T;
 
     float yaw, pitch;
     Transform orbitTarget;
-    float orbitDistance = 300f;
+    float orbitDistance, desiredDistance, minDist, maxDist;
+    float lastSpinY;
 
     public bool IsOrbiting => orbitTarget != null;
 
@@ -22,30 +22,45 @@ public class PlayerCamera : MonoBehaviour
         pitch = e.x;
     }
 
-    public void Orbit(Transform target, float distance)
+    public void Orbit(Transform target, float distance, float min, float max)
     {
+        // Keep the current viewing direction so switching targets doesn't snap
+        Vector3 toTarget = target.position - transform.position;
+        orbitDistance = Mathf.Max(toTarget.magnitude, 0.01f);
+        if (toTarget.sqrMagnitude > 0.0001f)
+        {
+            Vector3 e = Quaternion.LookRotation(toTarget).eulerAngles;
+            yaw = e.y;
+            pitch = Mathf.Clamp(e.x > 180f ? e.x - 360f : e.x, -85f, 85f);
+        }
         orbitTarget = target;
-        orbitDistance = distance;
-        yaw = 0f;
-        pitch = 15f;
+        lastSpinY = target.eulerAngles.y;
+        desiredDistance = distance;
+        minDist = min;
+        maxDist = max;
     }
 
     public void ReleaseOrbit() { orbitTarget = null; }
 
     void Update()
     {
-        if (orbitTarget != null)
-        {
-            UpdateOrbit();
-            return;
-        }
+        if (orbitTarget != null) return;   // orbit handled in LateUpdate
         UpdateFree();
     }
 
-    void UpdateOrbit()
+    // LateUpdate: runs after planets have moved and spun this frame
+    void LateUpdate()
     {
-        if (Input.GetKeyDown(releaseOrbitKey)) { ReleaseOrbit(); return; }
+        if (orbitTarget == null) return;
 
+        if (Input.GetKeyDown(toggleFollowKey)) followSpin = !followSpin;
+
+        // Turn with the body's spin so the surface stays still in view
+        float spinY = orbitTarget.eulerAngles.y;
+        if (followSpin) yaw += Mathf.DeltaAngle(lastSpinY, spinY);
+        lastSpinY = spinY;
+
+        // Manual orbit on top of that
         if (Input.GetMouseButton(1))
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -55,8 +70,8 @@ public class PlayerCamera : MonoBehaviour
         }
         else Cursor.lockState = CursorLockMode.None;
 
-        orbitDistance *= 1f - Input.mouseScrollDelta.y * 0.1f;
-        orbitDistance = Mathf.Clamp(orbitDistance, minOrbitDistance, maxOrbitDistance);
+        desiredDistance = Mathf.Clamp(desiredDistance * (1f - Input.mouseScrollDelta.y * 0.1f), minDist, maxDist);
+        orbitDistance = Mathf.Lerp(orbitDistance, desiredDistance, 1f - Mathf.Exp(-5f * Time.deltaTime));
 
         Quaternion rot = Quaternion.Euler(pitch, yaw, 0f);
         transform.rotation = rot;

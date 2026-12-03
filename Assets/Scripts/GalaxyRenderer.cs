@@ -75,7 +75,7 @@ public class GalaxyRenderer : MonoBehaviour
             parts[i].startLifetime = 1e9f;
             parts[i].remainingLifetime = 1e9f;
         }
-
+        
         ps.Play();
         ps.SetParticles(parts, parts.Length);
     }

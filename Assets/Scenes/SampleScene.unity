@@ -152,6 +152,8 @@ MonoBehaviour:
   firstOrbit: 40
   orbitSpacing: 35
   starSize: 25
+  system:
+    IsGenerated: 0
 --- !u!4 &223907539
 Transform:
   m_ObjectHideFlags: 0
@@ -320,9 +322,8 @@ MonoBehaviour:
   moveSpeed: 20
   boostMultiplier: 4
   lookSensitivity: 2
-  releaseOrbitKey: 120
-  minOrbitDistance: 60
-  maxOrbitDistance: 700
+  followSpin: 1
+  toggleFollowKey: 116
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,6 +511,7 @@ GameObject:
   - component: {fileID: 1658640642}
   - component: {fileID: 1658640643}
   - component: {fileID: 1658640644}
+  - component: {fileID: 1658640645}
   m_Layer: 0
   m_Name: GalaxyRenderer
   m_TagString: Untagged
@@ -566,8 +568,27 @@ MonoBehaviour:
   firstOrbit: 40
   orbitSpacing: 35
   orbitBaseSpeed: 6
+  spinScale: 1
+  sunSpin: 0.5
   sunBrightness: 1.4
+  clickRadiusPixels: 25
   flyToNearestKey: 102
+  backKey: 120
+--- !u!114 &1658640645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658640641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aebd8490e5d295c4aad849b9f0dfccc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShaderRefs
+  litMaterial: {fileID: 2100000, guid: 5d1a57c3eb227834f87ba5a10c20f901, type: 2}
+  unlitMaterial: {fileID: 2100000, guid: f56b5ccb0ec2a694da248ac169a42a4e, type: 2}
+  spriteMaterial: {fileID: 2100000, guid: 6c743ad58b4450f4198b2a78de8eaa06, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

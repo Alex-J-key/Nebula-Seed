@@ -65,10 +65,13 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.0\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Scripts\SystemTest.cs" />
+    <Compile Include="Assets\Scripts\Focusable.cs" />
+    <Compile Include="Assets\Scripts\ShaderRefs.cs" />
     <Compile Include="Assets\Scripts\Classes\Planet.cs" />
     <Compile Include="Assets\Scripts\Classes\Galaxy.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
+    <Compile Include="Assets\Scripts\PlanetTerrain.cs" />
+    <Compile Include="Assets\Scripts\Classes\TerrainSampler.cs" />
     <Compile Include="Assets\Scripts\GalaxyRenderer.cs" />
     <Compile Include="Assets\Scripts\Classes\Faction.cs" />
     <Compile Include="Assets\Scripts\GameManager.cs" />

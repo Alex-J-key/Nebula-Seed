@@ -9,14 +9,21 @@ public class SystemLODManager : MonoBehaviour
     public float starSize = 25f;
     public float firstOrbit = 40f;
     public float orbitSpacing = 35f;
-    public float orbitBaseSpeed = 6f;     // degrees per second at the first orbit
+    public float orbitBaseSpeed = 1.5f;   // degrees per second at the first orbit
+    public float spinScale = 1f;          // multiplier for planet spin speed
+    public float sunSpin = 0.5f;          // sun spin, degrees per second
     public float sunBrightness = 1.4f;
+    public float clickRadiusPixels = 25f;
     public KeyCode flyToNearestKey = KeyCode.F;
+    public KeyCode backKey = KeyCode.X;
 
     readonly Dictionary<int, GameObject> active = new Dictionary<int, GameObject>();
+    readonly Dictionary<int, List<Focusable>> focusables = new Dictionary<int, List<Focusable>>();
     Camera cam;
     PlayerCamera playerCam;
     int focusedIndex = -1;
+    int forcedIndex = -1;
+    Focusable currentFocus;
     float nextCheck;
     static Texture2D haloTexture;
 
@@ -26,6 +33,8 @@ public class SystemLODManager : MonoBehaviour
         playerCam = cam.GetComponent<PlayerCamera>();
         if (galaxyRenderer == null)
             galaxyRenderer = FindFirstObjectByType<GalaxyRenderer>();
+        if (galaxyRenderer == null)
+            Debug.LogError("SystemLODManager: no GalaxyRenderer found in the scene.");
     }
 
     void Update()
@@ -34,8 +43,16 @@ public class SystemLODManager : MonoBehaviour
         Galaxy galaxy = galaxyRenderer.Galaxy;
         if (galaxy == null) return;
 
-        if (!playerCam.IsOrbiting) focusedIndex = -1;
+        if (!playerCam.IsOrbiting)
+        {
+            focusedIndex = -1;
+            currentFocus = null;
+            if (forcedIndex != -1) ApplyForcedTerrain(-1);
+        }
+
         if (Input.GetKeyDown(flyToNearestKey)) FlyToNearest(galaxy);
+        if (Input.GetMouseButtonDown(0)) TryClick();
+        if (Input.GetKeyDown(backKey) && playerCam.IsOrbiting) GoBack();
 
         if (Time.time < nextCheck) return;
         nextCheck = Time.time + 0.25f;
@@ -51,15 +68,86 @@ public class SystemLODManager : MonoBehaviour
         }
     }
 
+    // ---------- Focus / clicking ----------
+
+    void Focus(Focusable f)
+    {
+        focusedIndex = f.systemIndex;
+        if (forcedIndex != f.systemIndex) ApplyForcedTerrain(f.systemIndex);
+        currentFocus = f;
+        playerCam.Orbit(f.transform, f.startDistance, f.minDistance, f.maxDistance);
+    }
+
+    // Turns terrain on for every planet in the selected system (-1 = none)
+    void ApplyForcedTerrain(int sysIndex)
+    {
+        forcedIndex = sysIndex;
+        foreach (var kv in focusables)
+            foreach (var f in kv.Value)
+            {
+                if (f.isStar) continue;
+                var t = f.GetComponent<PlanetTerrain>();
+                if (t != null) t.forceActive = (kv.Key == sysIndex);
+            }
+    }
+
+    void GoBack()
+    {
+        // Planet -> back to its sun. Sun -> back to free-fly.
+        if (currentFocus != null && !currentFocus.isStar && focusables.ContainsKey(focusedIndex))
+            Focus(focusables[focusedIndex][0]);   // index 0 is always the star
+        else
+            playerCam.ReleaseOrbit();
+    }
+
+    void TryClick()
+    {
+        float pxPerUnit = Screen.height / (2f * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad));
+        Vector2 mouse = Input.mousePosition;
+
+        Focusable best = null;
+        float bestScore = clickRadiusPixels;
+
+        foreach (var list in focusables.Values)
+            foreach (var f in list)
+            {
+                Vector3 sp = cam.WorldToScreenPoint(f.transform.position);
+                if (sp.z <= 0f) continue;                       // behind camera
+                float radiusPx = f.worldRadius / sp.z * pxPerUnit;
+                float score = Vector2.Distance(mouse, sp) - radiusPx;
+                if (score < bestScore) { bestScore = score; best = f; }
+            }
+
+        if (best != null && best != currentFocus) Focus(best);
+    }
+
+    void FlyToNearest(Galaxy galaxy)
+    {
+        var systems = galaxy.Systems;
+        int best = 0; float bestD = float.MaxValue;
+        for (int i = 0; i < systems.Count; i++)
+        {
+            float d = (ToUnity(systems[i].Position) - cam.transform.position).sqrMagnitude;
+            if (d < bestD) { bestD = d; best = i; }
+        }
+
+        if (!active.ContainsKey(best)) Spawn(best, systems[best]);
+        Focus(focusables[best][0]);
+    }
+
+    // ---------- Spawning ----------
+
     void Spawn(int index, StarSystem system)
     {
         var root = new GameObject("System " + index);
         root.transform.position = ToUnity(system.Position);
+        var list = new List<Focusable>();
 
-        // Sun: unlit textured sphere (always bright), slow spin
+        // Sun (always list index 0)
         var star = NewSphere(root.transform, "Star", starSize);
         star.GetComponent<Renderer>().material = MakeSunMaterial(system);
-        star.AddComponent<OrbitBody>().Init(0f, 0f, 0f, 2f);
+        star.AddComponent<OrbitBody>().Init(0f, 0f, 0f, sunSpin);
+        list.Add(MakeFocusable(star, index, true, starSize, 300f, 40f, 700f));
 
         var light = star.AddComponent<Light>();
         light.type = LightType.Point;
@@ -74,7 +162,7 @@ public class SystemLODManager : MonoBehaviour
         halo.transform.SetParent(root.transform, false);
         halo.transform.localScale = Vector3.one * starSize * 4f;
         if (haloTexture == null) haloTexture = GalaxyRenderer.MakeGlowTexture(128);
-        var hm = new Material(Shader.Find("Sprites/Default"));
+        var hm = new Material(ShaderRefs.Sprite);
         hm.mainTexture = haloTexture;
         Color hc = Color.HSVToRGB(system.StarHue, 0.5f, 1f);
         hc.a = 0.7f;
@@ -88,16 +176,25 @@ public class SystemLODManager : MonoBehaviour
             var rng = new System.Random(p.PlanetSeed);
             float radius = firstOrbit + (p.GetOrbitingIndex() - 1) * orbitSpacing;
             float startAngle = (float)(rng.NextDouble() * 360.0);
-            float orbitSpeed = orbitBaseSpeed / Mathf.Pow(radius / firstOrbit, 1.5f); // outer = slower
+            float orbitSpeed = orbitBaseSpeed / Mathf.Pow(radius / firstOrbit, 1.5f);   // outer = slower
             Color col = Color.HSVToRGB((float)rng.NextDouble(), 0.6f, 0.9f);
-            float spin = 5f + (float)rng.NextDouble() * 20f;
+            float spin = (1f + (float)rng.NextDouble() * 4f) * spinScale;
 
             var go = NewSphere(root.transform, "Planet " + p.GetOrbitingIndex(), p.PlanetSize);
             go.GetComponent<Renderer>().material.color = col;
             go.AddComponent<OrbitBody>().Init(radius, startAngle, orbitSpeed, spin);
+
+            // Terrain replaces the plain sphere when near (or when this system is selected)
+            var terrain = go.AddComponent<PlanetTerrain>();
+            terrain.Init(p.PlanetSeed, go.GetComponent<Renderer>());
+            terrain.forceActive = (index == forcedIndex);
+
+            list.Add(MakeFocusable(go, index, false, p.PlanetSize,
+                                   p.PlanetSize * 4f, p.PlanetSize * 1.2f, p.PlanetSize * 30f));
         }
 
         active[index] = root;
+        focusables[index] = list;
         galaxyRenderer.SetStarVisible(index, false);
     }
 
@@ -105,22 +202,21 @@ public class SystemLODManager : MonoBehaviour
     {
         Destroy(active[index]);
         active.Remove(index);
+        focusables.Remove(index);
         galaxyRenderer.SetStarVisible(index, true);
     }
 
-    void FlyToNearest(Galaxy galaxy)
+    static Focusable MakeFocusable(GameObject go, int sysIndex, bool isStar, float size,
+                                   float start, float min, float max)
     {
-        var systems = galaxy.Systems;
-        int best = 0; float bestD = float.MaxValue;
-        for (int i = 0; i < systems.Count; i++)
-        {
-            float d = (ToUnity(systems[i].Position) - cam.transform.position).sqrMagnitude;
-            if (d < bestD) { bestD = d; best = i; }
-        }
-
-        if (!active.ContainsKey(best)) Spawn(best, systems[best]);
-        focusedIndex = best;
-        playerCam.Orbit(active[best].transform.Find("Star"), 300f);
+        var f = go.AddComponent<Focusable>();
+        f.systemIndex = sysIndex;
+        f.isStar = isStar;
+        f.worldRadius = size * 0.5f;
+        f.startDistance = start;
+        f.minDistance = min;
+        f.maxDistance = max;
+        return f;
     }
 
     static GameObject NewSphere(Transform parent, string name, float size)
@@ -133,11 +229,11 @@ public class SystemLODManager : MonoBehaviour
         return go;
     }
 
+    // ---------- Sun look ----------
+
     Material MakeSunMaterial(StarSystem s)
     {
-        Shader sh = Shader.Find("Universal Render Pipeline/Unlit");
-        if (sh == null) sh = Shader.Find("Unlit/Texture");
-        var mat = new Material(sh);
+        var mat = new Material(ShaderRefs.Unlit);
         mat.mainTexture = MakeSunTexture(s.SystemSeed, s.StarHue);
         mat.color = new Color(sunBrightness, sunBrightness, sunBrightness, 1f);
         return mat;

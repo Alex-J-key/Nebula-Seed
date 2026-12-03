@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     public float orbitSpacing = 35f;   // extra distance per index
     public float starSize = 25f;
 
+    
     public StarSystem system;
     void Start()
     {
@@ -42,10 +43,5 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-       
-    }
-}
     
+}
