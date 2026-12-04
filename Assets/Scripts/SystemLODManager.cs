@@ -3,18 +3,57 @@ using UnityEngine;
 
 public class SystemLODManager : MonoBehaviour
 {
+    [Header("References")]
+    [Tooltip("The GalaxyRenderer that owns the galaxy data and the star point cloud. " +
+             "Found automatically at Start if left empty.")]
     public GalaxyRenderer galaxyRenderer;
+
+    [Header("LOD distances")]
+    [Tooltip("Camera distance (world units) at which a star's point turns into a full system " +
+             "(sun, planets). Raise to see systems appear from further away; costs more when stars are dense.")]
     public float spawnRadius = 800f;
+
+    [Tooltip("Camera distance at which a spawned system is removed again. Keep this larger than " +
+             "spawnRadius, otherwise systems flicker on and off at the boundary.")]
     public float despawnRadius = 1000f;
+
+    [Header("System layout")]
+    [Tooltip("Diameter of the sun in world units. Also scales the glow around it and the " +
+             "click target.")]
     public float starSize = 25f;
+
+    [Tooltip("Distance from the sun to the first (innermost) planet's orbit.")]
     public float firstOrbit = 40f;
+
+    [Tooltip("Extra distance added per orbit index. Planet N orbits at firstOrbit + (N-1) * orbitSpacing.")]
     public float orbitSpacing = 35f;
-    public float orbitBaseSpeed = 1.5f;   // degrees per second at the first orbit
-    public float spinScale = 1f;          // multiplier for planet spin speed
-    public float sunSpin = 0.5f;          // sun spin, degrees per second
+
+    [Header("Motion")]
+    [Tooltip("Orbit speed of the innermost planet in degrees per second. Outer planets are " +
+             "automatically slower. Lower = calmer system.")]
+    public float orbitBaseSpeed = 1.5f;
+
+    [Tooltip("Multiplier on every planet's spin speed (rotation about its own axis). " +
+             "1 = default, 0 = planets don't spin.")]
+    public float spinScale = 1f;
+
+    [Tooltip("Spin speed of the sun in degrees per second.")]
+    public float sunSpin = 0.5f;
+
+    [Header("Look")]
+    [Tooltip("Brightness multiplier on the sun's texture. Above 1 pushes it past the Bloom " +
+             "threshold so it glows. Too high gives a washed-out white sun.")]
     public float sunBrightness = 1.4f;
+
+    [Header("Input")]
+    [Tooltip("How close (in screen pixels) the mouse must be to a sun or planet's edge for a " +
+             "click to select it. Raise if small planets are hard to click.")]
     public float clickRadiusPixels = 25f;
+
+    [Tooltip("Key that spawns the nearest system and starts orbiting its sun.")]
     public KeyCode flyToNearestKey = KeyCode.F;
+
+    [Tooltip("Key that goes back one level: planet -> its sun -> free-fly camera.")]
     public KeyCode backKey = KeyCode.X;
 
     readonly Dictionary<int, GameObject> active = new Dictionary<int, GameObject>();

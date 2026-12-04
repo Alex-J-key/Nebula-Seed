@@ -188,7 +188,6 @@ public class TerrainChunk
                 float e0 = s.Elevation(d.x, d.y, d.z);
                 Vector3 p0 = d * (0.5f + e0 * heightScale);
 
-                // Normal from the real surface (water is flat, so it keeps the sphere normal)
                 Vector3 nrm = d;
                 if (e0 > 0f)
                 {
@@ -196,8 +195,18 @@ public class TerrainChunk
                     Vector3 t2 = Vector3.Cross(d, t1);
                     Vector3 p1 = Surface(s, (d + t1 * eps).normalized, heightScale);
                     Vector3 p2 = Surface(s, (d + t2 * eps).normalized, heightScale);
-                    nrm = Vector3.Cross(p1 - p0, p2 - p0).normalized;
-                    if (Vector3.Dot(nrm, d) < 0f) nrm = -nrm;
+
+                    // Scale the differences back up first, so they never fall below Unity's
+                    // "too small to normalise" threshold, however fine the chunk is
+                    Vector3 a = (p1 - p0) / eps;
+                    Vector3 b = (p2 - p0) / eps;
+                    Vector3 cr = Vector3.Cross(a, b);
+                    if (cr.sqrMagnitude > 1e-12f)
+                    {
+                        nrm = cr.normalized;
+                        if (Vector3.Dot(nrm, d) < 0f) nrm = -nrm;
+                    }
+                    // otherwise keep the plain sphere normal (d) as a safe fallback
                 }
 
                 dirs[idx] = d;

@@ -3,28 +3,40 @@
   "WorkspaceRootPath": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\galaxyrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\galaxyrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\systemlodmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\systemlodmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|B:\\Alex\\Projects\\Unity\\Nebula Seed\\assets\\scripts\\classes\\galaxy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\galaxy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\planetterrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\planetterrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\classes\\planet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\planet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\classes\\faction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\faction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|B:\\Alex\\Projects\\Unity\\Nebula Seed\\assets\\scripts\\playercamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playercamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\classes\\starsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\starsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|B:\\Alex\\Projects\\Unity\\Nebula Seed\\assets\\scripts\\classes\\planet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\planet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|b:\\alex\\projects\\unity\\nebula seed\\assets\\scripts\\classes\\galaxy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\galaxy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|B:\\Alex\\Projects\\Unity\\Nebula Seed\\assets\\scripts\\classes\\faction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\faction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|B:\\Alex\\Projects\\Unity\\Nebula Seed\\assets\\scripts\\classes\\starsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47118DFA-D56C-EB36-FEDE-670466963C78}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\classes\\starsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,24 +46,63 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
+              "Title": "GalaxyRenderer.cs",
+              "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\GalaxyRenderer.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GalaxyRenderer.cs",
+              "ToolTip": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\GalaxyRenderer.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GalaxyRenderer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T13:14:04.697Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SystemLODManager.cs",
+              "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\SystemLODManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SystemLODManager.cs",
+              "ToolTip": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\SystemLODManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SystemLODManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T08:42:01.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PlanetTerrain.cs",
+              "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\PlanetTerrain.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\PlanetTerrain.cs",
+              "ToolTip": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\PlanetTerrain.cs",
+              "RelativeToolTip": "Assets\\Scripts\\PlanetTerrain.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T08:38:04.935Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Galaxy.cs",
               "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\Classes\\Galaxy.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Classes\\Galaxy.cs",
               "ToolTip": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\Classes\\Galaxy.cs",
               "RelativeToolTip": "Assets\\Scripts\\Classes\\Galaxy.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T18:17:06.085Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "StarSystem.cs",
               "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\Classes\\StarSystem.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Classes\\StarSystem.cs",
@@ -59,12 +110,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Classes\\StarSystem.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T18:17:06.759Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-30T18:17:06.759Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "Planet.cs",
               "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\Classes\\Planet.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Classes\\Planet.cs",
@@ -72,12 +122,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Classes\\Planet.cs",
               "ViewState": "AgIAAAEAAAAAAAAAAAAAACwAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T18:17:07.509Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-30T18:17:07.509Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 7,
               "Title": "Faction.cs",
               "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\Classes\\Faction.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Classes\\Faction.cs",
@@ -85,31 +134,30 @@
               "RelativeToolTip": "Assets\\Scripts\\Classes\\Faction.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T18:17:05.505Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-30T18:17:05.505Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "PlayerCamera.cs",
               "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\PlayerCamera.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerCamera.cs",
               "ToolTip": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\PlayerCamera.cs",
               "RelativeToolTip": "Assets\\Scripts\\PlayerCamera.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T18:05:59.082Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "GameManager.cs",
               "DocumentMoniker": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\GameManager.cs",
-              "ToolTip": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\GameManager.cs*",
-              "RelativeToolTip": "Assets\\Scripts\\GameManager.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAABWAAAAAAAAAA==",
+              "ToolTip": "B:\\Alex\\Projects\\Unity\\Nebula Seed\\Assets\\Scripts\\GameManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GameManager.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwBUAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T17:58:52.969Z",
               "EditorCaption": ""

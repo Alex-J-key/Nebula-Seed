@@ -2,13 +2,25 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+
+    [Header("Test system")]
+    [Tooltip("Seed of the test system. Overwritten with a random value (1111-9999) at Start, " +
+             "so each Play gives a different system. Remove that line in Start to fix it.")]
     public int systemSeed;
-    public float firstOrbit = 40f;     // distance of orbit index 1
-    public float orbitSpacing = 35f;   // extra distance per index
+
+    [Tooltip("Distance from the sun to the first (innermost) planet.")]
+    public float firstOrbit = 40f;
+
+    [Tooltip("Extra distance added per orbit index. Planet N sits at firstOrbit + (N-1) * orbitSpacing.")]
+    public float orbitSpacing = 35f;
+
+    [Tooltip("Diameter of the sun sphere in world units.")]
     public float starSize = 25f;
 
-    
-    public StarSystem system;
+    // The generated system. NonSerialized hides it from the Inspector and silences
+    // Unity's "missing [Serializable]" warning (StarSystem is a plain data class).
+    [System.NonSerialized] public StarSystem system;
+
     void Start()
     {
         systemSeed = Random.Range(1111, 9999);

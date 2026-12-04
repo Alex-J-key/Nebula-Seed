@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
 {
-    public float moveSpeed = 20f;
+    public float moveSpeed = 5000f;
     public float boostMultiplier = 4f;
     public float lookSensitivity = 2f;
     public bool followSpin = true;
@@ -92,12 +92,15 @@ public class PlayerCamera : MonoBehaviour
 
         moveSpeed = Mathf.Max(1f, moveSpeed * (1f + Input.mouseScrollDelta.y * 0.15f));
 
+        moveSpeed = Mathf.Clamp(moveSpeed, 1f, 20000f);
+
         Vector3 dir = new Vector3(
             Input.GetAxisRaw("Horizontal"),
             (Input.GetKey(KeyCode.E) ? 1 : 0) - (Input.GetKey(KeyCode.Q) ? 1 : 0),
             Input.GetAxisRaw("Vertical"));
 
         float speed = moveSpeed * (Input.GetKey(KeyCode.LeftShift) ? boostMultiplier : 1f);
+        
         transform.Translate(dir.normalized * speed * Time.deltaTime, Space.Self);
     }
 }
